@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "board": {
+    "id": "b1",
+    "name": "Home"
+  },
+  "timeZone": "Europe/Berlin",
+  "generatedAt": "2026-12-04T09:12:05+01:00",
+  "nextChangeAt": "2026-12-04T09:37:00+01:00",
+  "view": "today",
+  "date": {
+    "ymd": "2026-12-04",
+    "label": "Fri 4 Dec",
+    "weekday": "Friday"
+  },
+  "plans": [
+    {
+      "id": "p0",
+      "text": "Send the invoice to Studio North",
+      "time": "10:30",
+      "flag": null
+    },
+    {
+      "id": "p1",
+      "text": "Read chapter 4 of the thesis notes and mark the quotes",
+      "time": null,
+      "flag": "overdue"
+    },
+    {
+      "id": "p2",
+      "text": "Call the bank",
+      "time": null,
+      "flag": "due"
+    },
+    {
+      "id": "p3",
+      "text": "Book the train to Hamburg",
+      "time": "14:00",
+      "flag": null
+    },
+    {
+      "id": "p4",
+      "text": "Water the plants",
+      "time": null,
+      "flag": null
+    }
+  ],
+  "plansCount": 5,
+  "plansDone": [
+    {
+      "id": "d1",
+      "text": "Morning run"
+    },
+    {
+      "id": "d2",
+      "text": "Inbox zero"
+    }
+  ],
+  "plansDoneCount": 2,
+  "agenda": [
+    {
+      "id": "e2",
+      "title": "Lecture: Generative AI",
+      "place": "Room A 204",
+      "start": "2026-12-04T12:15:00+01:00",
+      "end": "2026-12-04T15:30:00+01:00",
+      "startLabel": "12:15",
+      "endLabel": "15:30",
+      "kind": "event"
+    },
+    {
+      "id": "e3",
+      "title": "Dentist",
+      "place": "Dr. Weber, Kastanienallee 12",
+      "start": "2026-12-04T16:00:00+01:00",
+      "end": "2026-12-04T16:30:00+01:00",
+      "startLabel": "16:00",
+      "endLabel": "16:30",
+      "kind": "event"
+    }
+  ],
+  "agendaCount": 2,
+  "tomorrow": [
+    {
+      "id": "e7",
+      "title": "Hamburg trip",
+      "place": "Berlin Hbf",
+      "start": "2026-12-05T08:10:00+01:00",
+      "end": "2026-12-05T20:00:00+01:00",
+      "startLabel": "08:10",
+      "endLabel": "20:00",
+      "kind": "event"
+    },
+    {
+      "id": "e8",
+      "title": "Dinner",
+      "place": null,
+      "start": "2026-12-05T20:00:00+01:00",
+      "end": "2026-12-05T22:00:00+01:00",
+      "startLabel": "20:00",
+      "endLabel": "22:00",
+      "kind": "event"
+    }
+  ],
+  "tomorrowCount": 2,
+  "timer": {
+    "status": "idle",
+    "observe": false,
+    "label": "",
+    "startedAt": null,
+    "endsAt": null,
+    "endsLabel": null,
+    "leftMin": null,
+    "sessionMin": 25,
+    "breakMin": 5,
+    "sessionsToday": 0,
+    "focusMinToday": 0
+  },
+  "habits": [
+    {
+      "id": "h1",
+      "name": "Read",
+      "done": true,
+      "count": null,
+      "countLabel": null,
+      "streak": 12,
+      "streakUnit": "day",
+      "week": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "weekDue": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "h2",
+      "name": "Stretch",
+      "done": false,
+      "count": null,
+      "countLabel": null,
+      "streak": 3,
+      "streakUnit": "day",
+      "week": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "weekDue": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "h3",
+      "name": "Water",
+      "done": false,
+      "count": null,
+      "countLabel": "5/8 glasses",
+      "streak": 4,
+      "streakUnit": "day",
+      "week": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "weekDue": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "h4",
+      "name": "Journal",
+      "done": true,
+      "count": null,
+      "countLabel": null,
+      "streak": 2,
+      "streakUnit": "week",
+      "week": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "weekDue": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "habitsCount": 4,
+  "totals": {
+    "plansDone": 2,
+    "plansOpen": 5,
+    "habitsDone": 2,
+    "habitsDue": 4,
+    "focusMin": 50,
+    "sessions": 2
+  }
+}

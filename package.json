@@ -1,0 +1,15 @@
+{
+  "name": "krnl0-trmnl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KRNL0 templates for e-ink screens (Terminus and TRMNL), fed by the KRNL0 server's Views API",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/render.mjs && python scripts/shot.py"
+  },
+  "devDependencies": {
+    "liquidjs": "^10.25.0"
+  }
+}

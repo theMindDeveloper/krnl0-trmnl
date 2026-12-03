@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "board": {
+    "id": "b1",
+    "name": "Home"
+  },
+  "timeZone": "Europe/Berlin",
+  "generatedAt": "2026-12-04T09:12:05+01:00",
+  "nextChangeAt": "2026-12-04T09:37:00+01:00",
+  "view": "today",
+  "date": {
+    "ymd": "2026-12-04",
+    "label": "Fri 4 Dec",
+    "weekday": "Friday"
+  },
+  "plans": [],
+  "plansCount": 0,
+  "plansDone": [],
+  "plansDoneCount": 0,
+  "agenda": [],
+  "agendaCount": 0,
+  "tomorrow": [],
+  "tomorrowCount": 0,
+  "timer": {
+    "status": "idle",
+    "observe": false,
+    "label": "",
+    "startedAt": null,
+    "endsAt": null,
+    "endsLabel": null,
+    "leftMin": null,
+    "sessionMin": 25,
+    "breakMin": 5,
+    "sessionsToday": 0,
+    "focusMinToday": 0
+  },
+  "habits": [],
+  "habitsCount": 0,
+  "totals": {
+    "plansDone": 0,
+    "plansOpen": 0,
+    "habitsDone": 0,
+    "habitsDue": 0,
+    "focusMin": 0,
+    "sessions": 0
+  }
+}

@@ -1,0 +1,184 @@
+{% comment %}
+  KRNL0 · Today — for an 800 × 480 e-ink screen (TRMNL OG, the Seeed kit).
+  Data: the KRNL0 server's Views API, view "today" (version 1).
+  In Terminus the view is source_1. The TRMNL-service copy (templates/trmnl/)
+  is made from this file by scripts/build.mjs: do not edit that one.
+  Four greys only (black, #555, #aaa, white): they map straight onto a
+  2-bit panel without dithering.
+{% endcomment %}
+{% assign k = source_1 %}
+<style>
+  .layout:has(> .k0), .view:has(.k0) { padding: 0 !important; }
+  .k0 { box-sizing: border-box; width: 800px; height: 480px; padding: 20px 24px 14px; display: flex; flex-direction: column; background: #fff; color: #000; font-family: Inter, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+  .k0 * { box-sizing: border-box; margin: 0; padding: 0; }
+  .k0-top { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 12px; border-bottom: 3px solid #000; }
+  .k0-date { font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+  .k0-mark { display: flex; align-items: center; gap: 10px; }
+  .k0-board { font-size: 15px; font-weight: 600; color: #555; }
+  .k0-logo { font-size: 14px; font-weight: 800; letter-spacing: 0.14em; padding: 4px 8px; border: 2px solid #000; border-radius: 6px; }
+  .k0-body { flex: 1; min-height: 0; display: flex; gap: 22px; padding-top: 16px; }
+  .k0-left { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .k0-right { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+  .k0-card { border: 3px solid #000; border-radius: 12px; padding: 12px 14px 13px; }
+  .k0-card.on { background: #000; color: #fff; }
+  .k0-kicker { font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+  .k0-card .k0-kicker { color: #555; }
+  .k0-card.on .k0-kicker { color: #aaa; }
+  .k0-big { margin-top: 6px; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .k0-sub { margin-top: 6px; font-size: 18px; font-weight: 600; }
+  .k0-card .k0-sub { color: #555; }
+  .k0-card.on .k0-sub { color: #fff; }
+  .k0-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 16px 0 6px; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+  .k0-right > .k0-h:first-child { margin-top: 0; }
+  .k0-h span { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #555; }
+  .k0-list { list-style: none; }
+  .k0-row { display: flex; align-items: center; gap: 12px; height: 36px; border-bottom: 1px solid #aaa; }
+  .k0-row:last-child { border-bottom: 0; }
+  .k0-box { width: 18px; height: 18px; flex-shrink: 0; border: 2.5px solid #000; border-radius: 4px; }
+  .k0-box.done { background: #000; }
+  .k0-t { width: 62px; flex-shrink: 0; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .k0-t.late { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .k0-t.late span { background: #000; color: #fff; padding: 2px 6px; border-radius: 4px; }
+  .k0-t.soft { color: #555; }
+  .k0-x { flex: 1; min-width: 0; font-size: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k0-ev { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid #aaa; }
+  .k0-ev:last-child { border-bottom: 0; }
+  .k0-ev .k0-t { width: 52px; font-size: 16px; }
+  .k0-ev-x { min-width: 0; flex: 1; }
+  .k0-ev-x b { display: block; font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k0-ev-x small { display: block; margin-top: 1px; font-size: 13px; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k0-more { height: 30px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #555; }
+  .k0-empty { padding: 10px 0; font-size: 18px; font-weight: 600; color: #555; }
+  .k0-habits { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; padding-top: 10px; }
+  .k0-habit { min-width: 0; height: 34px; display: flex; align-items: center; gap: 8px; border: 2px solid #000; border-radius: 8px; padding: 0 10px; }
+  .k0-habit.done { background: #000; color: #fff; }
+  .k0-habit .k0-box { width: 14px; height: 14px; border-width: 2px; }
+  .k0-habit.done .k0-box { background: #fff; border-color: #fff; }
+  .k0-habit b { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k0-habit small { flex-shrink: 0; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .k0-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #aaa; font-size: 14px; font-weight: 600; color: #555; }
+  .k0-foot b { color: #000; }
+  .k0-foot span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+
+<div class="k0">
+  <header class="k0-top">
+    <div class="k0-date">{{ k.date.label }}</div>
+    <div class="k0-mark"><span class="k0-board">{{ k.board.name }}</span><span class="k0-logo">KRNL0</span></div>
+  </header>
+
+  <div class="k0-body">
+    <section class="k0-left">
+      {% assign t = k.timer %}
+      {% assign shown_first = false %}
+      {% case t.status %}
+        {% when 'focus' %}
+          <div class="k0-card on">
+            <div class="k0-kicker">Focus</div>
+            <div class="k0-big">{% if t.label != blank %}{{ t.label }}{% else %}Focus session{% endif %}</div>
+            <div class="k0-sub">{% if t.endsLabel %}until {{ t.endsLabel }}{% else %}since {{ t.startedAt | slice: 11, 5 }}{% endif %}</div>
+          </div>
+        {% when 'break' %}
+          <div class="k0-card">
+            <div class="k0-kicker">Break</div>
+            <div class="k0-big">Back at {{ t.endsLabel }}</div>
+            {% if t.label != blank %}<div class="k0-sub">then {{ t.label }}</div>{% endif %}
+          </div>
+        {% when 'paused' %}
+          <div class="k0-card">
+            <div class="k0-kicker">Paused</div>
+            <div class="k0-big">{% if t.label != blank %}{{ t.label }}{% else %}Focus session{% endif %}</div>
+            {% if t.leftMin %}<div class="k0-sub">{{ t.leftMin }} min left</div>{% endif %}
+          </div>
+        {% when 'over' %}
+          <div class="k0-card on">
+            <div class="k0-kicker">Session done</div>
+            <div class="k0-big">{% if t.label != blank %}{{ t.label }}{% else %}Time for a break{% endif %}</div>
+            <div class="k0-sub">Take a break</div>
+          </div>
+        {% else %}
+          {% if k.agendaCount > 0 %}
+            {% assign e = k.agenda[0] %}
+            {% assign shown_first = true %}
+            <div class="k0-card">
+              <div class="k0-kicker">Next</div>
+              <div class="k0-big">{{ e.title }}</div>
+              <div class="k0-sub">{{ e.startLabel }} – {{ e.endLabel }}{% if e.place %} · {{ e.place }}{% endif %}</div>
+            </div>
+          {% else %}
+            <div class="k0-card">
+              <div class="k0-kicker">Next</div>
+              <div class="k0-big">Nothing booked</div>
+              <div class="k0-sub">Your calendar is free today</div>
+            </div>
+          {% endif %}
+      {% endcase %}
+
+      <div class="k0-h">Calendar <span>{% if k.agendaCount == 1 %}1 event{% else %}{{ k.agendaCount }} events{% endif %}</span></div>
+      {% if shown_first %}{% assign skip = 1 %}{% else %}{% assign skip = 0 %}{% endif %}
+      {% assign rest = k.agendaCount | minus: skip %}
+      {% comment %} The card takes one or two lines; the list gets what is left, one line kept for "more". {% endcomment %}
+      {% assign card_text = t.label %}{% if shown_first %}{% assign card_text = k.agenda[0].title %}{% endif %}
+      {% if card_text.size > 18 %}{% assign room = 3 %}{% else %}{% assign room = 4 %}{% endif %}
+      {% if rest > room %}{% assign room = room | minus: 1 %}{% endif %}
+      {% if rest > 0 %}
+        <ul class="k0-list">
+          {% for e in k.agenda offset: skip limit: room %}
+            <li class="k0-ev">
+              <span class="k0-t">{{ e.startLabel }}</span>
+              <span class="k0-ev-x"><b>{{ e.title }}</b><small>until {{ e.endLabel }}{% if e.place %} · {{ e.place }}{% endif %}</small></span>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if rest > room %}<div class="k0-more">{{ rest | minus: room }} more later today</div>{% endif %}
+      {% elsif shown_first %}
+        <div class="k0-empty">Nothing after that</div>
+      {% else %}
+        <div class="k0-empty">No events today</div>
+      {% endif %}
+    </section>
+
+    <section class="k0-right">
+      <div class="k0-h">To do <span>{{ k.totals.plansOpen }} open · {{ k.totals.plansDone }} done</span></div>
+      {% if k.habitsCount > 2 %}{% assign cap = 6 %}{% elsif k.habitsCount > 0 %}{% assign cap = 7 %}{% else %}{% assign cap = 8 %}{% endif %}
+      {% if k.plansCount > cap %}{% assign cap = cap | minus: 1 %}{% endif %}
+      {% if k.plansCount > 0 %}
+        <ul class="k0-list">
+          {% for p in k.plans limit: cap %}
+            <li class="k0-row">
+              <i class="k0-box"></i>
+              {% if p.time %}<b class="k0-t">{{ p.time }}</b>{% elsif p.flag == 'overdue' %}<b class="k0-t late"><span>Late</span></b>{% elsif p.flag == 'due' %}<b class="k0-t late soft">Due</b>{% else %}<b class="k0-t"></b>{% endif %}
+              <span class="k0-x">{{ p.text }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if k.plansCount > cap %}<div class="k0-more">{{ k.plansCount | minus: cap }} more in KRNL0</div>{% endif %}
+      {% elsif k.plansDoneCount > 0 %}
+        <div class="k0-empty">All done for today.</div>
+      {% else %}
+        <div class="k0-empty">Nothing planned for today.</div>
+      {% endif %}
+
+      {% if k.habitsCount > 0 %}
+        <div class="k0-habits">
+          {% for h in k.habits limit: 4 %}
+            <div class="k0-habit{% if h.done %} done{% endif %}">
+              <i class="k0-box"></i>
+              <b>{{ h.name }}</b>
+              {% if h.countLabel %}<small>{{ h.countLabel }}</small>{% elsif h.streak > 0 %}<small>{{ h.streak }}{% if h.streakUnit == 'week' %}w{% else %}d{% endif %}</small>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+  </div>
+
+  <footer class="k0-foot">
+    <span>
+      {% if k.tomorrowCount > 0 %}{% assign n = k.tomorrow[0] %}Tomorrow <b>{{ n.startLabel }} {{ n.title }}</b>{% if k.tomorrowCount > 1 %} and {{ k.tomorrowCount | minus: 1 }} more{% endif %}
+      {% elsif k.totals.focusMin > 0 %}Focus today <b>{{ k.totals.focusMin }} min</b> · {{ k.totals.sessions }} sessions
+      {% else %}Plan your day in KRNL0{% endif %}
+    </span>
+    <span>As of {{ k.generatedAt | slice: 11, 5 }}</span>
+  </footer>
+</div>

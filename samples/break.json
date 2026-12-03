@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "board": {
+    "id": "b1",
+    "name": "Home"
+  },
+  "timeZone": "Europe/Berlin",
+  "generatedAt": "2026-12-04T09:12:05+01:00",
+  "nextChangeAt": "2026-12-04T09:37:00+01:00",
+  "view": "today",
+  "date": {
+    "ymd": "2026-12-04",
+    "label": "Fri 4 Dec",
+    "weekday": "Friday"
+  },
+  "plans": [
+    {
+      "id": "p0",
+      "text": "Send the invoice to Studio North",
+      "time": "10:30",
+      "flag": null
+    },
+    {
+      "id": "p1",
+      "text": "Read chapter 4 of the thesis notes and mark the quotes",
+      "time": null,
+      "flag": "overdue"
+    },
+    {
+      "id": "p2",
+      "text": "Call the bank",
+      "time": null,
+      "flag": "due"
+    },
+    {
+      "id": "p3",
+      "text": "Book the train to Hamburg",
+      "time": "14:00",
+      "flag": null
+    }
+  ],
+  "plansCount": 4,
+  "plansDone": [
+    {
+      "id": "d1",
+      "text": "Morning run"
+    },
+    {
+      "id": "d2",
+      "text": "Inbox zero"
+    }
+  ],
+  "plansDoneCount": 2,
+  "agenda": [
+    {
+      "id": "e1",
+      "title": "Team stand-up",
+      "place": "Zoom",
+      "start": "2026-12-04T09:30:00+01:00",
+      "end": "2026-12-04T09:45:00+01:00",
+      "startLabel": "09:30",
+      "endLabel": "09:45",
+      "kind": "event"
+    },
+    {
+      "id": "e2",
+      "title": "Lecture: Generative AI",
+      "place": "Room A 204",
+      "start": "2026-12-04T12:15:00+01:00",
+      "end": "2026-12-04T15:30:00+01:00",
+      "startLabel": "12:15",
+      "endLabel": "15:30",
+      "kind": "event"
+    },
+    {
+      "id": "e3",
+      "title": "Dentist",
+      "place": "Dr. Weber, Kastanienallee 12",
+      "start": "2026-12-04T16:00:00+01:00",
+      "end": "2026-12-04T16:30:00+01:00",
+      "startLabel": "16:00",
+      "endLabel": "16:30",
+      "kind": "event"
+    },
+    {
+      "id": "e4",
+      "title": "Call with Mum",
+      "place": null,
+      "start": "2026-12-04T19:00:00+01:00",
+      "end": "2026-12-04T19:30:00+01:00",
+      "startLabel": "19:00",
+      "endLabel": "19:30",
+      "kind": "event"
+    },
+    {
+      "id": "e5",
+      "title": "Book club",
+      "place": "Café Lotte",
+      "start": "2026-12-04T20:00:00+01:00",
+      "end": "2026-12-04T21:30:00+01:00",
+      "startLabel": "20:00",
+      "endLabel": "21:30",
+      "kind": "event"
+    },
+    {
+      "id": "e6",
+      "title": "Late thing",
+      "place": null,
+      "start": "2026-12-04T22:00:00+01:00",
+      "end": "2026-12-04T22:30:00+01:00",
+      "startLabel": "22:00",
+      "endLabel": "22:30",
+      "kind": "event"
+    }
+  ],
+  "agendaCount": 6,
+  "tomorrow": [
+    {
+      "id": "e7",
+      "title": "Hamburg trip",
+      "place": "Berlin Hbf",
+      "start": "2026-12-05T08:10:00+01:00",
+      "end": "2026-12-05T20:00:00+01:00",
+      "startLabel": "08:10",
+      "endLabel": "20:00",
+      "kind": "event"
+    },
+    {
+      "id": "e8",
+      "title": "Dinner",
+      "place": null,
+      "start": "2026-12-05T20:00:00+01:00",
+      "end": "2026-12-05T22:00:00+01:00",
+      "startLabel": "20:00",
+      "endLabel": "22:00",
+      "kind": "event"
+    }
+  ],
+  "tomorrowCount": 2,
+  "timer": {
+    "status": "break",
+    "observe": false,
+    "label": "Write the methods section",
+    "startedAt": "2026-12-04T09:37:00+01:00",
+    "endsAt": "2026-12-04T09:42:00+01:00",
+    "endsLabel": "09:42",
+    "leftMin": null,
+    "sessionMin": 25,
+    "breakMin": 5,
+    "sessionsToday": 3,
+    "focusMinToday": 75
+  },
+  "habits": [],
+  "habitsCount": 0,
+  "totals": {
+    "plansDone": 2,
+    "plansOpen": 4,
+    "habitsDone": 2,
+    "habitsDue": 4,
+    "focusMin": 50,
+    "sessions": 2
+  }
+}
