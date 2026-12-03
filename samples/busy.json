@@ -106,6 +106,16 @@
     },
     {
       "id": "e2",
+      "title": "Send the invoice",
+      "place": null,
+      "start": "2026-12-04T10:30:00+01:00",
+      "end": "2026-12-04T11:15:00+01:00",
+      "startLabel": "10:30",
+      "endLabel": "11:15",
+      "kind": "plan"
+    },
+    {
+      "id": "e3",
       "title": "Lecture: Generative AI",
       "place": "Room A 204",
       "start": "2026-12-04T12:15:00+01:00",
@@ -115,47 +125,47 @@
       "kind": "event"
     },
     {
-      "id": "e3",
+      "id": "e4",
       "title": "Dentist",
       "place": "Dr. Weber, Kastanienallee 12",
       "start": "2026-12-04T16:00:00+01:00",
-      "end": "2026-12-04T16:30:00+01:00",
+      "end": "2026-12-04T16:45:00+01:00",
       "startLabel": "16:00",
-      "endLabel": "16:30",
-      "kind": "event"
-    },
-    {
-      "id": "e4",
-      "title": "Call with Mum",
-      "place": null,
-      "start": "2026-12-04T19:00:00+01:00",
-      "end": "2026-12-04T19:30:00+01:00",
-      "startLabel": "19:00",
-      "endLabel": "19:30",
+      "endLabel": "16:45",
       "kind": "event"
     },
     {
       "id": "e5",
-      "title": "Book club",
-      "place": "Café Lotte",
-      "start": "2026-12-04T20:00:00+01:00",
-      "end": "2026-12-04T21:30:00+01:00",
-      "startLabel": "20:00",
-      "endLabel": "21:30",
-      "kind": "event"
+      "title": "Gym",
+      "place": null,
+      "start": "2026-12-04T18:00:00+01:00",
+      "end": "2026-12-04T19:15:00+01:00",
+      "startLabel": "18:00",
+      "endLabel": "19:15",
+      "kind": "plan"
     },
     {
       "id": "e6",
-      "title": "Late thing",
+      "title": "Call with Mum",
       "place": null,
-      "start": "2026-12-04T22:00:00+01:00",
-      "end": "2026-12-04T22:30:00+01:00",
-      "startLabel": "22:00",
-      "endLabel": "22:30",
+      "start": "2026-12-04T19:30:00+01:00",
+      "end": "2026-12-04T20:00:00+01:00",
+      "startLabel": "19:30",
+      "endLabel": "20:00",
+      "kind": "event"
+    },
+    {
+      "id": "e7",
+      "title": "Book club",
+      "place": "Café Lotte",
+      "start": "2026-12-04T20:30:00+01:00",
+      "end": "2026-12-04T22:00:00+01:00",
+      "startLabel": "20:30",
+      "endLabel": "22:00",
       "kind": "event"
     }
   ],
-  "agendaCount": 6,
+  "agendaCount": 7,
   "tomorrow": [
     {
       "id": "e7",

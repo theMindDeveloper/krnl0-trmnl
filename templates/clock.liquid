@@ -1,0 +1,203 @@
+{% comment %}
+  KRNL0 · Day clock — 800 × 480. The day as the KRNL0 Clock shows it, in two
+  12-hour dials (morning; afternoon and evening). Every event and timed task
+  is a block on the ring in its own shade, the same shade in the list beside
+  it with how long it takes, and in the 24-hour bar under the dials, so the
+  whole day's make-up reads at a glance. No hands: an e-ink screen does not
+  tick. Data: Views API "today" (source_1 in Terminus).
+  Shades cycle black, stripes, dark grey, light grey: all four sit exactly on
+  a 2-bit panel's levels. Ring blocks are conic-gradients built from minutes.
+{% endcomment %}
+{% assign k = source_1 %}
+{% assign shades = '#000,hatch,#555,#aaa' | split: ',' %}
+{% capture am_s %}{% endcapture %}{% capture am_h %}{% endcapture %}
+{% capture pm_s %}{% endcapture %}{% capture pm_h %}{% endcapture %}
+{% assign booked = 0 %}{% assign am_n = 0 %}{% assign pm_n = 0 %}{% assign am_min = 0 %}{% assign pm_min = 0 %}
+{% for e in k.agenda %}
+  {% assign sp = e.startLabel | split: ':' %}{% assign s = sp[0] | times: 60 | plus: sp[1] %}
+  {% assign ep = e.endLabel | split: ':' %}{% assign f = ep[0] | times: 60 | plus: ep[1] %}
+  {% assign sday = e.start | slice: 0, 10 %}{% assign fday = e.end | slice: 0, 10 %}
+  {% if sday != k.date.ymd %}{% assign s = 0 %}{% endif %}
+  {% if fday != k.date.ymd or f < s %}{% assign f = 1440 %}{% endif %}
+  {% assign booked = booked | plus: f | minus: s %}
+  {% assign i = forloop.index0 | modulo: 4 %}{% assign c = shades[i] %}
+  {% if s < 720 %}
+    {% assign am_n = am_n | plus: 1 %}
+    {% if f > 720 %}{% assign b = 720 %}{% else %}{% assign b = f %}{% endif %}
+    {% assign am_min = am_min | plus: b | minus: s %}
+    {% assign a1 = s | times: 0.5 %}{% assign b1 = b | times: 0.5 | minus: 1 %}{% if b1 < a1 %}{% assign b1 = a1 | plus: 0.6 %}{% endif %}
+    {% if c == 'hatch' %}
+      {% capture am_h %}{{ am_h }}, transparent {{ a1 }}deg, #000 {{ a1 }}deg {{ b1 }}deg, transparent {{ b1 }}deg{% endcapture %}
+    {% else %}
+      {% capture am_s %}{{ am_s }}, transparent {{ a1 }}deg, {{ c }} {{ a1 }}deg {{ b1 }}deg, transparent {{ b1 }}deg{% endcapture %}
+    {% endif %}
+  {% endif %}
+  {% if f > 720 %}
+    {% if s < 720 %}{% assign a = 0 %}{% else %}{% assign a = s | minus: 720 %}{% assign pm_n = pm_n | plus: 1 %}{% endif %}
+    {% assign b = f | minus: 720 %}
+    {% assign pm_min = pm_min | plus: b | minus: a %}
+    {% assign a2 = a | times: 0.5 %}{% assign b2 = b | times: 0.5 | minus: 1 %}{% if b2 < a2 %}{% assign b2 = a2 | plus: 0.6 %}{% endif %}
+    {% if c == 'hatch' %}
+      {% capture pm_h %}{{ pm_h }}, transparent {{ a2 }}deg, #000 {{ a2 }}deg {{ b2 }}deg, transparent {{ b2 }}deg{% endcapture %}
+    {% else %}
+      {% capture pm_s %}{{ pm_s }}, transparent {{ a2 }}deg, {{ c }} {{ a2 }}deg {{ b2 }}deg, transparent {{ b2 }}deg{% endcapture %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+<style>
+  .layout:has(> .k0), .view:has(.k0) { padding: 0 !important; }
+  .k0 { box-sizing: border-box; width: 800px; height: 480px; padding: 16px 22px 14px; display: flex; flex-direction: column; background: #fff; color: #000; font-family: Inter, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+  .k0 * { box-sizing: border-box; margin: 0; padding: 0; }
+  .k0-top { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 10px; border-bottom: 3px solid #000; }
+  .k0-date { font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+  .k0-sum { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 600; color: #555; }
+  .k0-sum b { color: #000; font-weight: 800; }
+  .k0-logo { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; padding: 3px 7px; border: 2px solid #000; border-radius: 6px; color: #000; }
+  .k0-body { flex: 1; min-height: 0; display: flex; gap: 20px; padding-top: 12px; }
+  .k0-left { width: 490px; flex-shrink: 0; display: flex; flex-direction: column; }
+  .k0-dials { display: flex; justify-content: space-between; }
+  .k0-dialbox { position: relative; width: 236px; }
+  .k0-cap { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+  .k0-cap span { letter-spacing: 0; text-transform: none; font-size: 13px; font-weight: 700; color: #555; }
+  .k0-dial { position: relative; width: 236px; height: 236px; }
+  .k0-track { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #000; }
+  .k0-ring { position: absolute; inset: 5px; border-radius: 50%; }
+  .k0-hatch { background: repeating-linear-gradient(45deg, #000 0 2.5px, #fff 2.5px 6px); }
+  .k0-face { position: absolute; inset: 42px; border-radius: 50%; background: #fff; border: 2px solid #000; }
+  .k0-hour { position: absolute; left: 50%; top: 50%; width: 1.5px; height: 7px; margin: -3.5px 0 0 -0.75px; background: #aaa; }
+  .k0-hour.q { width: 3px; height: 10px; margin: -5px 0 0 -1.5px; background: #000; }
+  .k0-num { position: absolute; left: 50%; top: 50%; width: 30px; height: 20px; margin: -10px 0 0 -15px; text-align: center; font-size: 14px; font-weight: 800; line-height: 20px; }
+  .k0-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 1; }
+  .k0-mid b { font-size: 19px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .k0-mid small { margin-top: 3px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #555; }
+  .k0-bar { position: relative; margin-top: 14px; height: 30px; border: 2px solid #000; border-radius: 6px; overflow: hidden; }
+  .k0-seg { position: absolute; top: 0; bottom: 0; border-right: 1.5px solid #fff; }
+  .k0-ticks { position: relative; height: 18px; margin-top: 3px; }
+  .k0-ticks span { position: absolute; top: 0; width: 30px; margin-left: -15px; text-align: center; font-size: 12px; font-weight: 700; color: #555; font-variant-numeric: tabular-nums; }
+  .k0-mix { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: auto; border: 2px solid #000; border-radius: 8px; }
+  .k0-mixc { padding: 6px 10px; border-left: 1px solid #aaa; }
+  .k0-mixc:first-child { border-left: 0; }
+  .k0-mixc small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #555; }
+  .k0-mixc b { display: block; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .k0-side { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .k0-h { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+  .k0-h span { font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #555; }
+  .k0-ev { display: flex; align-items: center; gap: 9px; height: 40px; border-bottom: 1px solid #aaa; }
+  .k0-ev:last-child { border-bottom: 0; }
+  .k0-sw { width: 18px; height: 18px; flex-shrink: 0; border-radius: 4px; border: 1.5px solid #000; }
+  .k0-ev-x { min-width: 0; flex: 1; }
+  .k0-ev-x b { display: block; font-size: 15px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k0-ev-x small { display: block; font-size: 12px; font-weight: 600; color: #555; font-variant-numeric: tabular-nums; }
+  .k0-dur { flex-shrink: 0; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .k0-more { padding-top: 5px; font-size: 13px; font-weight: 600; color: #555; }
+  .k0-empty { padding: 10px 0; font-size: 16px; font-weight: 600; color: #555; }
+  .k0-now { margin-top: auto; border: 2.5px solid #000; border-radius: 10px; padding: 7px 10px; }
+  .k0-now.on { background: #000; color: #fff; }
+  .k0-now small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #555; }
+  .k0-now.on small { color: #aaa; }
+  .k0-now b { display: block; margin-top: 1px; font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+
+{% assign bh = booked | divided_by: 60 | floor %}{% assign bm = booked | modulo: 60 %}
+<div class="k0">
+  <header class="k0-top">
+    <div class="k0-date">{{ k.date.label }}</div>
+    <div class="k0-sum">
+      <span><b>{{ k.agendaCount }}</b> {% if k.agendaCount == 1 %}block{% else %}blocks{% endif %} · <b>{% if bh > 0 %}{{ bh }}h{% if bm > 0 %} {{ bm }}m{% endif %}{% else %}{{ bm }}m{% endif %}</b> booked</span>
+      <span>As of {{ k.generatedAt | slice: 11, 5 }}</span>
+      <span class="k0-logo">KRNL0</span>
+    </div>
+  </header>
+
+  <div class="k0-body">
+    <div class="k0-left">
+      <div class="k0-dials">
+        {% for half in (0..1) %}
+          {% if half == 0 %}{% assign ring_s = am_s %}{% assign ring_h = am_h %}{% assign n = am_n %}{% assign mins = am_min %}{% else %}{% assign ring_s = pm_s %}{% assign ring_h = pm_h %}{% assign n = pm_n %}{% assign mins = pm_min %}{% endif %}
+          {% assign mh = mins | divided_by: 60 | floor %}{% assign mm = mins | modulo: 60 %}
+          <div class="k0-dialbox">
+            <div class="k0-cap">{% if half == 0 %}Morning{% else %}Afternoon{% endif %}<span>{% if half == 0 %}0–12{% else %}12–24{% endif %}</span></div>
+            <div class="k0-dial">
+              <div class="k0-track"></div>
+              {% if ring_h != blank %}<div class="k0-ring k0-hatch" style="-webkit-mask-image: conic-gradient(transparent 0deg{{ ring_h }}, transparent 360deg); mask-image: conic-gradient(transparent 0deg{{ ring_h }}, transparent 360deg)"></div>{% endif %}
+              <div class="k0-ring" style="background: conic-gradient(transparent 0deg{{ ring_s }}, transparent 360deg)"></div>
+              <div class="k0-face"></div>
+              {% for h in (0..11) %}{% assign deg = h | times: 30 %}{% assign q = h | modulo: 3 %}<i class="k0-hour{% if q == 0 %} q{% endif %}" style="transform: rotate({{ deg }}deg) translateY(-64px)"></i>{% endfor %}
+              {% for h in (0..3) %}{% assign deg = h | times: 90 %}{% assign num = h | times: 3 %}{% if num == 0 %}{% assign num = 12 %}{% endif %}
+                <span class="k0-num" style="transform: rotate({{ deg }}deg) translateY(-50px) rotate(-{{ deg }}deg)">{{ num }}</span>
+              {% endfor %}
+              <div class="k0-mid"><b>{% if mh > 0 %}{{ mh }}h{% if mm > 0 %} {{ mm }}m{% endif %}{% else %}{{ mm }}m{% endif %}</b><small>{% if n == 1 %}1 block{% else %}{{ n }} blocks{% endif %}</small></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="k0-bar">
+        {% for e in k.agenda %}
+          {% assign sp = e.startLabel | split: ':' %}{% assign s = sp[0] | times: 60 | plus: sp[1] %}
+          {% assign ep = e.endLabel | split: ':' %}{% assign f = ep[0] | times: 60 | plus: ep[1] %}
+          {% assign sday = e.start | slice: 0, 10 %}{% assign fday = e.end | slice: 0, 10 %}
+          {% if sday != k.date.ymd %}{% assign s = 0 %}{% endif %}
+          {% if fday != k.date.ymd or f < s %}{% assign f = 1440 %}{% endif %}
+          {% assign i = forloop.index0 | modulo: 4 %}{% assign c = shades[i] %}
+          {% assign l = s | times: 100.0 | divided_by: 1440 %}{% assign w = f | minus: s | times: 100.0 | divided_by: 1440 %}
+          <i class="k0-seg{% if c == 'hatch' %} k0-hatch{% endif %}" style="left: {{ l }}%; width: {{ w }}%;{% if c != 'hatch' %} background: {{ c }};{% endif %}"></i>
+        {% endfor %}
+      </div>
+      <div class="k0-ticks">
+        {% for h in (0..8) %}{% assign hr = h | times: 3 %}{% assign l = h | times: 12.5 %}<span style="left: {{ l }}%">{{ hr }}</span>{% endfor %}
+      </div>
+      {% assign ev_min = 0 %}{% assign pl_min = 0 %}
+      {% for e in k.agenda %}
+        {% assign sp = e.startLabel | split: ':' %}{% assign s = sp[0] | times: 60 | plus: sp[1] %}
+        {% assign ep = e.endLabel | split: ':' %}{% assign f = ep[0] | times: 60 | plus: ep[1] %}
+        {% assign sday = e.start | slice: 0, 10 %}{% assign fday = e.end | slice: 0, 10 %}
+        {% if sday != k.date.ymd %}{% assign s = 0 %}{% endif %}
+        {% if fday != k.date.ymd or f < s %}{% assign f = 1440 %}{% endif %}
+        {% if e.kind == 'plan' %}{% assign pl_min = pl_min | plus: f | minus: s %}{% else %}{% assign ev_min = ev_min | plus: f | minus: s %}{% endif %}
+      {% endfor %}
+      {% assign free = 1440 | minus: booked %}{% if free < 0 %}{% assign free = 0 %}{% endif %}
+      <div class="k0-mix">
+        {% for part in (0..2) %}
+          {% if part == 0 %}{% assign v = ev_min %}{% assign nm = 'Events' %}{% elsif part == 1 %}{% assign v = pl_min %}{% assign nm = 'Tasks' %}{% else %}{% assign v = free %}{% assign nm = 'Free' %}{% endif %}
+          {% assign vh = v | divided_by: 60 | floor %}{% assign vm = v | modulo: 60 %}
+          <div class="k0-mixc"><small>{{ nm }}</small><b>{% if vh > 0 %}{{ vh }}h{% if vm > 0 %} {{ vm }}m{% endif %}{% else %}{{ vm }}m{% endif %}</b></div>
+        {% endfor %}
+        <div class="k0-mixc"><small>Focus done</small><b>{% assign fh = k.totals.focusMin | divided_by: 60 | floor %}{% assign fm = k.totals.focusMin | modulo: 60 %}{% if fh > 0 %}{{ fh }}h{% if fm > 0 %} {{ fm }}m{% endif %}{% else %}{{ fm }}m{% endif %}</b></div>
+      </div>
+    </div>
+
+    <section class="k0-side">
+      <div class="k0-h">The day <span>{{ k.agendaCount }}</span></div>
+      {% if k.agendaCount > 0 %}
+        {% assign room = 8 %}{% assign t = k.timer %}{% if t.status == 'focus' or t.status == 'break' or t.status == 'paused' %}{% assign room = 7 %}{% endif %}
+        {% if k.agendaCount > room %}{% assign room = room | minus: 1 %}{% endif %}
+        <div>
+          {% for e in k.agenda limit: room %}
+            {% assign sp = e.startLabel | split: ':' %}{% assign s = sp[0] | times: 60 | plus: sp[1] %}
+            {% assign ep = e.endLabel | split: ':' %}{% assign f = ep[0] | times: 60 | plus: ep[1] %}
+            {% assign fday = e.end | slice: 0, 10 %}{% if fday != k.date.ymd or f < s %}{% assign f = 1440 %}{% endif %}
+            {% assign d = f | minus: s %}{% assign dh = d | divided_by: 60 | floor %}{% assign dm = d | modulo: 60 %}
+            {% assign i = forloop.index0 | modulo: 4 %}{% assign c = shades[i] %}
+            <div class="k0-ev">
+              <i class="k0-sw{% if c == 'hatch' %} k0-hatch{% endif %}"{% if c != 'hatch' %} style="background: {{ c }}"{% endif %}></i>
+              <span class="k0-ev-x"><b>{{ e.title }}</b><small>{{ e.startLabel }}–{{ e.endLabel }}{% if e.kind == 'plan' %} · task{% endif %}</small></span>
+              <span class="k0-dur">{% if dh > 0 %}{{ dh }}h{% if dm > 0 %} {{ dm }}m{% endif %}{% else %}{{ dm }}m{% endif %}</span>
+            </div>
+          {% endfor %}
+        </div>
+        {% if k.agendaCount > room %}<div class="k0-more">{{ k.agendaCount | minus: room }} more today</div>{% endif %}
+      {% else %}
+        <div class="k0-empty">Nothing booked today. The whole day is yours.</div>
+      {% endif %}
+      {% assign t = k.timer %}
+      {% if t.status == 'focus' %}
+        <div class="k0-now on"><small>Focus{% if t.endsLabel %} until {{ t.endsLabel }}{% endif %}</small><b>{% if t.label != blank %}{{ t.label }}{% else %}Focus session{% endif %}</b></div>
+      {% elsif t.status == 'break' %}
+        <div class="k0-now"><small>Break</small><b>Back at {{ t.endsLabel }}</b></div>
+      {% elsif t.status == 'paused' %}
+        <div class="k0-now"><small>Paused</small><b>{% if t.label != blank %}{{ t.label }}{% else %}Focus session{% endif %}</b></div>
+      {% endif %}
+    </section>
+  </div>
+</div>

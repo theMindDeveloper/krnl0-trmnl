@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "board": {
+    "id": "b1",
+    "name": "Home"
+  },
+  "timeZone": "Europe/Berlin",
+  "generatedAt": "2026-12-04T09:12:05+01:00",
+  "nextChangeAt": "2026-12-05T00:00:00+01:00",
+  "view": "week",
+  "date": {
+    "ymd": "2026-12-04",
+    "label": "Fri 4 Dec",
+    "weekday": "Friday"
+  },
+  "days": [
+    {
+      "ymd": "2026-11-30",
+      "label": "Mon 30 Nov",
+      "weekday": "Monday",
+      "today": false,
+      "items": [
+        {
+          "title": "Seminar",
+          "time": "09:00"
+        }
+      ],
+      "itemsCount": 1
+    },
+    {
+      "ymd": "2026-12-01",
+      "label": "Tue 1 Dec",
+      "weekday": "Tuesday",
+      "today": false,
+      "items": [
+        {
+          "title": "Gym",
+          "time": "08:30"
+        }
+      ],
+      "itemsCount": 1
+    },
+    {
+      "ymd": "2026-12-02",
+      "label": "Wed 2 Dec",
+      "weekday": "Wednesday",
+      "today": false,
+      "items": [
+        {
+          "title": "Project sync",
+          "time": "11:00"
+        }
+      ],
+      "itemsCount": 1
+    },
+    {
+      "ymd": "2026-12-03",
+      "label": "Thu 3 Dec",
+      "weekday": "Thursday",
+      "today": false,
+      "items": [
+        {
+          "title": "Team stand-up",
+          "time": "09:30"
+        }
+      ],
+      "itemsCount": 1
+    },
+    {
+      "ymd": "2026-12-04",
+      "label": "Fri 4 Dec",
+      "weekday": "Friday",
+      "today": true,
+      "items": [
+        {
+          "title": "Team stand-up",
+          "time": "09:30"
+        }
+      ],
+      "itemsCount": 1
+    },
+    {
+      "ymd": "2026-12-05",
+      "label": "Sat 5 Dec",
+      "weekday": "Saturday",
+      "today": false,
+      "items": [
+        {
+          "title": "Hamburg trip",
+          "time": "08:10"
+        }
+      ],
+      "itemsCount": 1
+    },
+    {
+      "ymd": "2026-12-06",
+      "label": "Sun 6 Dec",
+      "weekday": "Sunday",
+      "today": false,
+      "items": [],
+      "itemsCount": 0
+    }
+  ]
+}

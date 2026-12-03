@@ -60,6 +60,16 @@
   "agenda": [
     {
       "id": "e2",
+      "title": "Send the invoice",
+      "place": null,
+      "start": "2026-12-04T10:30:00+01:00",
+      "end": "2026-12-04T11:15:00+01:00",
+      "startLabel": "10:30",
+      "endLabel": "11:15",
+      "kind": "plan"
+    },
+    {
+      "id": "e3",
       "title": "Lecture: Generative AI",
       "place": "Room A 204",
       "start": "2026-12-04T12:15:00+01:00",
@@ -69,17 +79,27 @@
       "kind": "event"
     },
     {
-      "id": "e3",
+      "id": "e4",
       "title": "Dentist",
       "place": "Dr. Weber, Kastanienallee 12",
       "start": "2026-12-04T16:00:00+01:00",
-      "end": "2026-12-04T16:30:00+01:00",
+      "end": "2026-12-04T16:45:00+01:00",
       "startLabel": "16:00",
-      "endLabel": "16:30",
+      "endLabel": "16:45",
       "kind": "event"
+    },
+    {
+      "id": "e5",
+      "title": "Gym",
+      "place": null,
+      "start": "2026-12-04T18:00:00+01:00",
+      "end": "2026-12-04T19:15:00+01:00",
+      "startLabel": "18:00",
+      "endLabel": "19:15",
+      "kind": "plan"
     }
   ],
-  "agendaCount": 2,
+  "agendaCount": 4,
   "tomorrow": [
     {
       "id": "e7",

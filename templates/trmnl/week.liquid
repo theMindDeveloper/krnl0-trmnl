@@ -1,0 +1,69 @@
+{% comment %}
+  KRNL0 · Week — 800 × 480. Monday to Sunday side by side, each day with its
+  events and tasks in time order; today is drawn in black.
+  Data: Views API "week" (its fields at the top level here): fetch /api/v1/views/week.
+{% endcomment %}
+<style>
+  .layout:has(> .k0), .view:has(.k0) { padding: 0 !important; }
+  .k0 { box-sizing: border-box; width: 800px; height: 480px; padding: 18px 20px 14px; display: flex; flex-direction: column; background: #fff; color: #000; font-family: Inter, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+  .k0 * { box-sizing: border-box; margin: 0; padding: 0; }
+  .k0-top { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 10px; border-bottom: 3px solid #000; }
+  .k0-date { font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+  .k0-date span { font-size: 18px; font-weight: 600; color: #555; letter-spacing: 0; margin-left: 10px; }
+  .k0-mark { display: flex; align-items: center; gap: 10px; }
+  .k0-board { font-size: 15px; font-weight: 600; color: #555; }
+  .k0-logo { font-size: 14px; font-weight: 800; letter-spacing: 0.14em; padding: 4px 8px; border: 2px solid #000; border-radius: 6px; }
+  .k0-week { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding-top: 12px; }
+  .k0-day { min-width: 0; display: flex; flex-direction: column; border: 2px solid #000; border-radius: 10px; overflow: hidden; }
+  .k0-day.past { border-color: #aaa; }
+  .k0-dh { padding: 6px 8px 5px; border-bottom: 2px solid #000; }
+  .k0-day.past .k0-dh { border-bottom-color: #aaa; color: #555; }
+  .k0-day.today .k0-dh { background: #000; color: #fff; }
+  .k0-dh small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .k0-dh b { display: block; font-size: 22px; font-weight: 800; line-height: 1.05; }
+  .k0-items { flex: 1; min-height: 0; padding: 4px 7px; overflow: hidden; }
+  .k0-it { padding: 4px 0 5px; border-bottom: 1px solid #aaa; }
+  .k0-it:last-child { border-bottom: 0; }
+  .k0-it small { display: inline-block; margin-bottom: 2px; padding: 1px 5px; border-radius: 4px; background: #000; color: #fff; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .k0-day.past .k0-it small { background: #aaa; color: #000; }
+  .k0-it i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 1px; border: 2px solid #000; border-radius: 3px; vertical-align: -1px; }
+  .k0-day.past .k0-it i { border-color: #aaa; }
+  .k0-load { display: flex; gap: 2px; padding: 0 7px 7px; }
+  .k0-load b { flex: 1; height: 7px; border-radius: 2px; background: #000; }
+  .k0-load b.off { background: repeating-linear-gradient(45deg, #aaa 0 1.5px, #fff 1.5px 4px); }
+  .k0-day.past .k0-load b { background: #aaa; }
+  .k0-day.past .k0-load b.off { background: #fff; border: 1px solid #aaa; }
+  .k0-it span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+  .k0-day.past .k0-it span { color: #555; }
+  .k0-more { padding: 3px 7px 6px; font-size: 11px; font-weight: 700; color: #555; }
+  .k0-free { padding: 6px 0; font-size: 12px; font-weight: 600; color: #aaa; }
+</style>
+
+<div class="k0">
+  <header class="k0-top">
+    {% assign d0 = days[0] %}{% assign d6 = days[6] %}
+    <div class="k0-date">This week<span>{{ d0.label | remove_first: d0.weekday | split: ' ' | slice: 1, 2 | join: ' ' }} – {{ d6.label | split: ' ' | slice: 1, 2 | join: ' ' }}</span></div>
+    <div class="k0-mark"><span class="k0-board">{{ board.name }}</span><span class="k0-logo">KRNL0</span></div>
+  </header>
+
+  <div class="k0-week">
+    {% assign past = true %}
+    {% for d in days %}
+      {% if d.today %}{% assign past = false %}{% endif %}
+      {% assign parts = d.label | split: ' ' %}
+      {% assign room = 6 %}{% if d.itemsCount > 6 %}{% assign room = 4 %}{% endif %}
+      <div class="k0-day{% if d.today %} today{% elsif past %} past{% endif %}">
+        <div class="k0-dh"><small>{{ parts[0] }}</small><b>{{ parts[1] }}</b></div>
+        <div class="k0-items">
+          {% for it in d.items limit: room %}
+            <div class="k0-it">{% if it.time %}<small>{{ it.time }}</small><span>{{ it.title }}</span>{% else %}<span><i></i>{{ it.title }}</span>{% endif %}</div>
+          {% else %}
+            <div class="k0-free">Free</div>
+          {% endfor %}
+        </div>
+        {% if d.itemsCount > room %}<div class="k0-more">{{ d.itemsCount | minus: room }} more</div>{% endif %}
+        <div class="k0-load">{% for n in (1..8) %}<b{% if n > d.itemsCount %} class="off"{% endif %}></b>{% endfor %}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
