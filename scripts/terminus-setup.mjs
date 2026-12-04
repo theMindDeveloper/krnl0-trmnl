@@ -120,8 +120,9 @@ const ours = screens.filter((x) => rank(x) >= 0).sort((a, b) => rank(a) - rank(b
 if (ours.length === 0) {
   console.log('\nNo KRNL0 screens yet: open Extensions, press Build on each KRNL0 one, then run this again to make the playlist.')
 } else {
-  const playlist = { name: 'krnl0', label: 'KRNL0', items: ours.map((x) => ({ screen_id: x.id })) }
-  const pl = list(await call('GET', '/api/playlists')).find((x) => x.name === 'krnl0')
+  // Reuse a playlist called KRNL0, also one made by hand (Terminus wants labels unique).
+  const pl = list(await call('GET', '/api/playlists')).find((x) => String(x.name ?? '').toLowerCase() === 'krnl0' || String(x.label ?? '').toLowerCase() === 'krnl0')
+  const playlist = { name: pl?.name ?? 'krnl0', label: pl?.label ?? 'KRNL0', items: ours.map((x) => ({ screen_id: x.id })) }
   const saved = pl ? await call('PATCH', `/api/playlists/${pl.id}`, { playlist }) : await call('POST', '/api/playlists', { playlist })
   const plId = saved?.data?.id ?? pl?.id
   console.log(`${pl ? 'Updated' : 'Made'} the playlist "KRNL0" with ${ours.length} screen(s).`)
