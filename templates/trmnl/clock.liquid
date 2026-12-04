@@ -8,6 +8,7 @@
   Shades cycle black, stripes, dark grey, light grey: all four sit exactly on
   a 2-bit panel's levels. Ring blocks are conic-gradients built from minutes.
 {% endcomment %}
+{% if version %}
 {% assign shades = '#000,hatch,#555,#aaa' | split: ',' %}
 {% capture am_s %}{% endcapture %}{% capture am_h %}{% endcapture %}
 {% capture pm_s %}{% endcapture %}{% capture pm_h %}{% endcapture %}
@@ -200,3 +201,10 @@
     </section>
   </div>
 </div>
+{% else %}
+<div style="box-sizing:border-box;width:800px;height:480px;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:#fff;color:#000;font-family:Inter,'Helvetica Neue',Arial,sans-serif">
+  <div style="align-self:flex-start;font-size:14px;font-weight:800;letter-spacing:.14em;padding:4px 8px;border:2px solid #000;border-radius:6px">KRNL0</div>
+  <div style="font-size:34px;font-weight:800;line-height:1.1">Can't read your day from KRNL0.</div>
+  <div style="font-size:18px;font-weight:600;line-height:1.45;color:#555">Check the extension's exchange in Terminus: the server address, the key (Settings › Connected services), and that Terminus trusts your KRNL0 server's certificate.</div>
+</div>
+{% endif %}
