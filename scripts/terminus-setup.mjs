@@ -110,6 +110,29 @@ for (const t of chosen) {
   console.log(`${existing ? 'Updated' : 'Made'} "${def.label}" (#${id}): reads ${def.view}, every ${every} min.`)
 }
 
-console.log('\nDone. In Terminus, open Extensions, pick one and press Build to draw it now, or wait')
-console.log('for its next fetch. An exchange error about the certificate means Terminus does not')
-console.log('trust your KRNL0 server yet (see the README, "Terminus must trust").')
+// 4. A "KRNL0" playlist with the KRNL0 screens, for every device that has no
+// playlist yet (a device without one shows "Can't find playlist with ID: nil").
+// Devices that already have a playlist are left alone.
+const screens = list(await call('GET', '/api/screens'))
+const labels = chosen.map((t) => TEMPLATES[t].label)
+const rank = (x) => labels.findIndex((l) => String(x.label ?? x.name ?? '').includes(l))
+const ours = screens.filter((x) => rank(x) >= 0).sort((a, b) => rank(a) - rank(b))
+if (ours.length === 0) {
+  console.log('\nNo KRNL0 screens yet: open Extensions, press Build on each KRNL0 one, then run this again to make the playlist.')
+} else {
+  const playlist = { name: 'krnl0', label: 'KRNL0', items: ours.map((x) => ({ screen_id: x.id })) }
+  const pl = list(await call('GET', '/api/playlists')).find((x) => x.name === 'krnl0')
+  const saved = pl ? await call('PATCH', `/api/playlists/${pl.id}`, { playlist }) : await call('POST', '/api/playlists', { playlist })
+  const plId = saved?.data?.id ?? pl?.id
+  console.log(`${pl ? 'Updated' : 'Made'} the playlist "KRNL0" with ${ours.length} screen(s).`)
+  for (const d of devices) {
+    const name = d.label ?? d.friendly_id ?? `Device #${d.id}`
+    if (d.playlist_id && d.playlist_id !== plId) { console.log(`${name} keeps its own playlist; pick "KRNL0" for it in Devices to show these screens.`); continue }
+    if (!d.playlist_id) await call('PATCH', `/api/devices/${d.id}`, { device: { playlist_id: plId } })
+    console.log(`${name} shows the "KRNL0" playlist.`)
+  }
+}
+
+console.log('\nDone. Press the button on your screen to fetch now, or wait for its next wake.')
+console.log('A KRNL0 screen that says it cannot read your day means Terminus cannot reach your')
+console.log('KRNL0 server or does not trust its certificate (see the README, "Terminus must trust").')
