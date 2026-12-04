@@ -8,6 +8,8 @@ Your day from [KRNL0](https://krnl0.com) on a TRMNL or any 800 × 480 e-ink scre
 | **Calendar** — today's calendar on the whole screen, blocks sized by their length, tasks without a time beside it. ![Calendar](docs/calendar.png) | **Week** — Monday to Sunday side by side, with how full each day is. ![Week](docs/week.png) |
 | **Overview** — all of it together: the half of the day you are in, now, calendar, to-dos, habits. ![Overview](docs/overview.png) | |
 
+Every screen shows your screen's battery, its Wi-Fi signal, and when it was last updated at the top (Terminus fetches your day each time it draws, so "Updated" is also the last sync).
+
 The screens use only four greys (black, `#555`, `#aaa`, white) and a stripe pattern, which fall exactly on a 2-bit panel's levels, so nothing is dithered.
 
 KRNL0 itself has no screen code. Your KRNL0 server gives out a read-only **view** of your day (the Views API: KRNL0 0.19 and KRNL0 server 0.3 or newer); the screen's own service fetches it and draws it with these templates.

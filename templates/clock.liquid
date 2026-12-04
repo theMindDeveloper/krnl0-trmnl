@@ -97,6 +97,9 @@
   .k0-now small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #555; }
   .k0-now.on small { color: #aaa; }
   .k0-now b { display: block; margin-top: 1px; font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k0-stat { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; color: #555; font-variant-numeric: tabular-nums; }
+  .k0-st { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .k0-st.low { color: #000; font-weight: 800; }
 </style>
 
 {% assign bh = booked | divided_by: 60 | floor %}{% assign bm = booked | modulo: 60 %}
@@ -105,7 +108,7 @@
     <div class="k0-date">{{ k.date.label }}</div>
     <div class="k0-sum">
       <span><b>{{ k.agendaCount }}</b> {% if k.agendaCount == 1 %}block{% else %}blocks{% endif %} · <b>{% if bh > 0 %}{{ bh }}h{% if bm > 0 %} {{ bm }}m{% endif %}{% else %}{{ bm }}m{% endif %}</b> booked</span>
-      <span>As of {{ k.generatedAt | slice: 11, 5 }}</span>
+      {% assign dev = extension.device %}{% assign bpv = dev.battery_percentage | default: trmnl.device.percent_charged %}{% assign wpv = dev.wifi_percentage | default: trmnl.device.wifi_strength %}<span class="k0-stat">{% if bpv %}{% assign bp = bpv | round %}{% assign bw = bp | times: 17 | divided_by: 100.0 %}<span class="k0-st{% if bp < 20 %} low{% endif %}"><svg width="27" height="13" viewBox="0 0 27 13"><rect x="1" y="1" width="21" height="11" rx="2" fill="none" stroke="#000" stroke-width="2"/><rect x="23" y="4" width="3" height="5" rx="1" fill="#000"/><rect x="3" y="3" width="{{ bw }}" height="7" fill="#000"/></svg>{{ bp }}%</span>{% endif %}{% if wpv %}{% assign wp = wpv | round %}<span class="k0-st"><svg width="19" height="13" viewBox="0 0 19 13">{% for n in (1..4) %}{% assign th = n | minus: 1 | times: 25 | plus: 1 %}{% assign hh = n | times: 3 | plus: 1 %}{% assign yy = 13 | minus: hh %}{% assign xx = n | minus: 1 | times: 5 %}<rect x="{{ xx }}" y="{{ yy }}" width="3.4" height="{{ hh }}" rx="0.6" fill="{% if wp >= th %}#000{% else %}#aaa{% endif %}"/>{% endfor %}</svg></span>{% endif %}<span class="k0-st">Updated {{ k.generatedAt | slice: 11, 5 }}</span></span>
       <span class="k0-logo">KRNL0</span>
     </div>
   </header>
