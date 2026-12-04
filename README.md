@@ -35,11 +35,15 @@ The quick way, from this folder (Node 20 or newer):
 node scripts/terminus-setup.mjs
 ```
 
-It asks for your Terminus address and login, your KRNL0 server's address and the key, then makes one extension per screen ("KRNL0 · Today", "KRNL0 · Day clock", …), fetching every 5 minutes, ticked for your screens. Only some? `KRNL0_TEMPLATES=today,clock node scripts/terminus-setup.mjs`. Run it again after an update to get the newest templates.
+It asks for your Terminus address and login, your KRNL0 server's address and the key, then makes one extension per screen ("KRNL0 · Today", "KRNL0 · Day clock", …) that fetches your day every minute, puts them in a "KRNL0" playlist, and gives that playlist to any screen that has none. Only some? `KRNL0_TEMPLATES=today,clock node scripts/terminus-setup.mjs`. Run it again after an update to get the newest templates.
 
-By hand: **Extensions › New**, kind **Poll**; an exchange with the view address (`https://<server>:8443/api/v1/views/today`, or `…/views/week` for the Week screen) and the header `{"authorization": "Bearer k0v_…"}`; paste the template; schedule every 5 minutes; tick your screen's model.
+By hand: **Extensions › New**, kind **Poll**; an exchange with the view address (`https://<server>:8443/api/v1/views/today`, or `…/views/week` for the Week screen) and the header `{"authorization": "Bearer k0v_…"}`; paste the template; schedule every minute; tick your screen's model.
 
 **Terminus must trust your KRNL0 server's certificate**: use a domain with a public certificate, or add the server's `https://<server>:8443/ca.crt` to Terminus (`CERTIFICATE_URLS` in its Docker setup).
+
+### How fast changes show
+
+Terminus fetches your day every minute, so whenever your screen wakes it gets your day as it is now. The screen itself sleeps between wakes to save its battery: set how often it wakes in Terminus, **Devices › your screen › Refresh rate** (900 = every 15 minutes, 300 = every 5). Pressing its button wakes it at once. Moving a task around many times changes nothing extra: the next fetch simply has where it ended up.
 
 ## 2b. TRMNL's service
 

@@ -12,7 +12,8 @@
 //   KRNL0_SERVER       your KRNL0 server, e.g. https://krnl0.example.com:8443
 //   KRNL0_KEY          k0v_… (a key that may read "today" and "week")
 //   KRNL0_TEMPLATES    which ones, e.g. today,clock (default: all five)
-//   KRNL0_EVERY_MIN    how often Terminus fetches (default 5)
+//   KRNL0_EVERY_MIN    how often Terminus fetches (default 1: the screen always gets the
+//                      newest day when it wakes; an unchanged day costs the server nothing)
 //   TERMINUS_INSECURE=1  accept Terminus's self-signed certificate (this script only)
 
 import { readFileSync } from 'node:fs'
@@ -45,7 +46,7 @@ const login = await ask('TERMINUS_LOGIN', 'Terminus login (e-mail)')
 const password = await ask('TERMINUS_PASSWORD', 'Terminus password', true)
 const server = (await ask('KRNL0_SERVER', 'KRNL0 server address (https://…:8443)')).replace(/\/+$/, '').replace(/\/api\/v1.*$/, '')
 const key = await ask('KRNL0_KEY', 'KRNL0 service key (k0v_…)', true)
-const every = Math.min(59, Math.max(1, Number(env.KRNL0_EVERY_MIN ?? 5) || 5))
+const every = Math.min(59, Math.max(1, Number(env.KRNL0_EVERY_MIN ?? 1) || 1))
 rl.close()
 const chosen = (env.KRNL0_TEMPLATES ?? Object.keys(TEMPLATES).join(',')).split(',').map((t) => t.trim()).filter(Boolean)
 for (const t of chosen) if (!TEMPLATES[t]) { console.error(`No template called ${t} (${Object.keys(TEMPLATES).join(', ')}).`); exit(1) }
