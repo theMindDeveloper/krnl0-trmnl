@@ -41,6 +41,10 @@ It asks for your Terminus address and login, your KRNL0 server's address and the
 
 By hand: **Extensions › New**, kind **Poll**; an exchange with the view address (`https://<server>:8443/api/v1/views/today`, or `…/views/week` for the Week screen) and the header `{"authorization": "Bearer k0v_…"}`; paste the template; schedule every minute; tick your screen's model.
 
+### Old screens showing through, text breaking up
+
+If after a few updates the screen shows the previous screens faintly behind the new one and the text turns into dots, the screen is drawing each update with a **partial refresh**: it only flips the pixels that changed and wipes itself clean once every 8 updates. A playlist moves to a different screen at every wake, so the leftovers pile up. Turn on a full refresh for the screen: **Devices › your screen › Edit › Display Compatibility**, save, and press the screen's button. Each update then blinks once and leaves a clean picture. `terminus-setup.mjs` turns this on for every screen that shows the KRNL0 playlist (`KRNL0_FULL_REFRESH=0` leaves it alone).
+
 **Terminus must trust your KRNL0 server's certificate**: use a domain with a public certificate, or add the server's `https://<server>:8443/ca.crt` to Terminus (`CERTIFICATE_URLS` in its Docker setup).
 
 ### How fast changes show
